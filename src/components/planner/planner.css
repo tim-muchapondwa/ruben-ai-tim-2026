@@ -1,0 +1,128 @@
+.planner-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.planner-page__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.planner-page__header h1 {
+  margin: 0.3rem 0 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.planner-page__header p {
+  margin: 0.5rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.planner-eyebrow {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.planner-week-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.planner-week-controls__range {
+  min-width: 11rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.planner-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.34fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.planner-sidebar {
+  display: grid;
+  gap: 1rem;
+}
+
+.planner-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.planner-panel-heading > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.planner-panel-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.planner-loading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1rem;
+}
+
+.planner-loading__calendar,
+.planner-loading__sidebar {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.planner-loading__calendar {
+  min-height: 42rem;
+}
+
+.planner-loading__sidebar {
+  min-height: 18rem;
+}
+
+@media (max-width: 850px) {
+  .planner-content,
+  .planner-loading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .planner-page {
+    gap: 1rem;
+  }
+
+  .planner-page__header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .planner-week-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .planner-week-controls__range {
+    min-width: 0;
+  }
+}

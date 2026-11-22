@@ -1,0 +1,71 @@
+#root:has(.kit-page) {
+  display: block;
+  width: 100%;
+  max-width: none;
+  border: 0;
+  text-align: left;
+}
+
+.kit-page {
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 4rem 0 7rem;
+  color: var(--text-primary);
+}
+
+.kit-page__header,
+.kit-section {
+  margin-bottom: 2rem;
+}
+
+.kit-page__header h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.kit-page__header p,
+.kit-section__description,
+.ui-state__description,
+.ui-toast p {
+  color: var(--text-secondary);
+}
+
+.kit-page__back {
+  display: inline-flex;
+  margin-top: 1.25rem;
+  color: var(--text-primary);
+  text-underline-offset: 4px;
+}
+
+.kit-section {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-card);
+  background: var(--surface);
+}
+
+.kit-section h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.kit-row,
+.kit-tier-grid,
+.kit-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kit-tier-grid > * {
+  flex: 1 1 12rem;
+}
+
+.kit-stack {
+  align-items: stretch;
+  flex-direction: column;
+}

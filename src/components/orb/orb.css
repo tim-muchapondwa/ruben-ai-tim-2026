@@ -1,0 +1,72 @@
+.orb-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+}
+
+.orb-button {
+  position: relative;
+  display: grid;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orb-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 7px;
+}
+
+.orb-status {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-pill);
+  padding: 0.25rem 0.75rem;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.orb-status__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--text-primary);
+}
+
+.orb-status--muted .orb-status__dot,
+.orb-status--error .orb-status__dot {
+  background: #ef4444;
+}
+
+.orb-status--muted,
+.orb-status--error {
+  border-color: rgb(239 68 68 / 32%);
+  color: var(--text-error);
+}
+
+.orb-status--visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-width: 1px;
+  min-height: 1px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

@@ -1,0 +1,72 @@
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-error: var(--text-error);
+  --color-border: var(--border);
+  --font-sans: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  --radius-sm: var(--radii-sm);
+  --radius-control: var(--radii-control);
+  --radius-card: var(--radii-card);
+  --radius-modal: var(--radii-modal);
+  --radius-pill: var(--radii-pill);
+  --ease-ruben: var(--motion-easing-standard);
+}
+
+:root {
+  color-scheme: dark;
+
+  --canvas: #080808;
+  --surface: #111111;
+  --surface-raised: #191919;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --text-error: #ef4444;
+  --border: #292929;
+  --focus-ring: #ffffff;
+
+  --radii-sm: 6px;
+  --radii-control: 10px;
+  --radii-card: 16px;
+  --radii-modal: 24px;
+  --radii-pill: 9999px;
+
+  --motion-duration-fast: 120ms;
+  --motion-duration-normal: 200ms;
+  --motion-duration-slow: 320ms;
+  --motion-distance-enter: 8px;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --text: var(--text-secondary);
+  --text-h: var(--text-primary);
+  --bg: var(--canvas);
+  --accent: var(--text-primary);
+  --accent-bg: rgb(255 255 255 / 10%);
+  --accent-border: rgb(255 255 255 / 50%);
+  --social-bg: var(--surface-raised);
+  --shadow: 0 10px 30px rgb(0 0 0 / 35%);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --surface-raised: #f1f1f1;
+  --text-primary: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --text-error: #dc2626;
+  --border: #e5e5e5;
+  --focus-ring: #111111;
+
+  --accent-bg: rgb(0 0 0 / 7%);
+  --accent-border: rgb(0 0 0 / 35%);
+  --shadow: 0 10px 30px rgb(0 0 0 / 10%);
+}

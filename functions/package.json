@@ -1,0 +1,6 @@
+{
+  "name": "ruben-functions",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js"
+}

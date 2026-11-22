@@ -1,0 +1,120 @@
+.media-videos {
+  display: grid;
+  gap: 1rem;
+}
+
+.media-videos__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.media-videos__header h2 {
+  margin: 0.35rem 0 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.media-videos__header > span {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.media-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.media-video-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-card);
+  background: var(--surface);
+}
+
+.media-video-card__art {
+  position: relative;
+  display: flex;
+  min-height: 8.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #777, #202020 62%, #aaa);
+  color: white;
+  filter: grayscale(1);
+}
+
+.media-video-card__art--video-space {
+  background: radial-gradient(ellipse at 45% 45%, #bbb, transparent 30%), linear-gradient(145deg, #111, #555);
+}
+
+.media-video-card__art--video-design {
+  background: linear-gradient(45deg, #aaa 0 24%, #222 24% 48%, #777 48% 70%, #111 70%);
+}
+
+.media-video-card__art > span:first-child,
+.media-video-card__art time {
+  border-radius: var(--radii-sm);
+  padding: 0.25rem 0.4rem;
+  background: rgb(0 0 0 / 55%);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+.media-video-card__art .media-video-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 35%);
+  transform: translate(-50%, -50%);
+}
+
+.media-video-card__body {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  padding: 0.85rem;
+}
+
+.media-video-card__body p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.media-video-card__body h3 {
+  min-height: 2.5em;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.media-video-card__body .ui-button {
+  min-height: 2rem;
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 760px) {
+  .media-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .media-video-grid {
+    grid-template-columns: 1fr;
+  }
+}

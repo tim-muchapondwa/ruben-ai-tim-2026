@@ -42,6 +42,7 @@ ruben/
       settingsStore.js
     services/                      # the ONLY place that talks to outside systems
       firebase.js                  # Firebase init (public web config)
+      auth.js                      # Google sign-in and user profile
       ruben.js                     # calls the Ruben Cloud Function (streaming)
       tasks.js  timetable.js  calendar.js  feed.js  media.js
     lib/

@@ -1,0 +1,150 @@
+.feed-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.feed-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feed-filter {
+  min-height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-pill);
+  padding: 0.45rem 0.85rem;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard), color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.feed-filter:hover,
+.feed-filter[aria-pressed='true'] {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--canvas);
+}
+
+.feed-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.feed-card {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-card);
+  padding: 1.125rem;
+  background: var(--surface);
+}
+
+.feed-card__eyebrow,
+.match-tile__meta,
+.feed-card__reason {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.feed-card__eyebrow,
+.feed-card__live-label {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.feed-card__live-label {
+  margin-left: auto;
+  color: var(--text-primary);
+}
+
+.feed-card h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.08rem;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+
+.feed-card__detail {
+  margin: -0.55rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.feed-card__reason {
+  align-items: flex-start;
+  margin: auto 0 0;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.feed-card__reason svg {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+}
+
+.match-tile {
+  display: grid;
+  gap: 0.65rem;
+  border-radius: var(--radii-control);
+  padding: 0.8rem;
+  background: var(--surface-raised);
+}
+
+.match-tile__heading,
+.match-tile__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.match-tile__teams {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.match-tile__score,
+.match-tile__minute {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.match-tile__score {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.match-tile__meta {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.match-tile__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+@media (max-width: 640px) {
+  .feed-list {
+    grid-template-columns: 1fr;
+  }
+}

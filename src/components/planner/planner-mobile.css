@@ -1,0 +1,68 @@
+@media (max-width: 700px) {
+  .planner-day-strip {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem;
+    touch-action: pan-y;
+    scrollbar-width: none;
+  }
+
+  .planner-day-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .planner-day-strip__day {
+    display: grid;
+    min-width: 2.85rem;
+    min-height: 3rem;
+    flex: 1 0 2.85rem;
+    justify-items: center;
+    align-content: center;
+    gap: 0.2rem;
+    border: 1px solid transparent;
+    border-radius: var(--radii-control);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.6rem;
+  }
+
+  .planner-day-strip__day time {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .planner-day-strip__day.is-selected {
+    border-color: var(--border);
+    background: var(--surface-raised);
+    color: var(--text-primary);
+  }
+
+  .planner-day-strip__day.is-today:not(.is-selected) {
+    border-color: var(--text-secondary);
+  }
+
+  .planner-week-grid {
+    min-width: 0;
+  }
+
+  .planner-week-grid__header,
+  .planner-week-grid__body {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .planner-week-grid__header .planner-week-grid__day:not([aria-pressed='true']),
+  .planner-week-grid__track:not(.is-active) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planner-week-grid-scroll,
+  .planner-day-strip {
+    scroll-behavior: auto;
+  }
+}

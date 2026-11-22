@@ -1,0 +1,121 @@
+.planner-event {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: 100%;
+  align-content: start;
+  gap: 0.15rem;
+  overflow: hidden;
+  border-radius: var(--radii-sm);
+  padding: 0.35rem;
+  font-size: 0.6rem;
+  line-height: 1.25;
+}
+
+.planner-event__title {
+  overflow: hidden;
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.planner-event__delete {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  display: grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radii-control);
+  padding: 0;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.planner-event__delete:hover {
+  color: var(--text-error);
+}
+
+.planner-event__delete:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.planner-event__time {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner-event--exam {
+  border: 1px solid var(--text-primary);
+  background: var(--text-primary);
+  color: var(--canvas);
+}
+
+.planner-event__code,
+.planner-event__countdown {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planner-event__countdown {
+  margin-top: auto;
+}
+
+.planner-event--study {
+  border: 1px solid color-mix(in srgb, var(--text-primary) 20%, var(--border));
+  background: color-mix(in srgb, var(--text-primary) 9%, var(--surface));
+  color: var(--text-primary);
+  cursor: grab;
+  touch-action: none;
+}
+
+.planner-event--study:active {
+  cursor: grabbing;
+}
+
+.planner-event--study:focus-visible {
+  z-index: 4;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.planner-event--study .planner-event__detail {
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+}
+
+.planner-event--standard {
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  .planner-event {
+    gap: 0.25rem;
+    padding: 0.55rem;
+    font-size: 0.7rem;
+  }
+
+  .planner-event__title {
+    font-size: 0.78rem;
+  }
+
+  .planner-event__time,
+  .planner-event__detail {
+    font-size: 0.68rem;
+  }
+}

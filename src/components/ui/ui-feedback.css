@@ -1,0 +1,103 @@
+.ui-skeleton {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radii-sm);
+  background: linear-gradient(
+    100deg,
+    var(--surface-raised) 25%,
+    color-mix(in srgb, var(--text-muted) 24%, var(--surface)) 50%,
+    var(--surface-raised) 75%
+  );
+  background-size: 200% 100%;
+  animation: ui-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes ui-shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+.ui-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.ui-state__icon {
+  color: var(--text-secondary);
+}
+
+.ui-state--error .ui-state__icon,
+.ui-state--error .ui-state__title {
+  color: var(--text-error);
+}
+
+.ui-state__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ui-state__action {
+  margin-top: 0.5rem;
+}
+
+.ui-toast {
+  display: flex;
+  max-width: 32rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-control);
+  padding: 0.875rem;
+  background: var(--surface-raised);
+}
+
+.ui-toast__icon {
+  flex: 0 0 auto;
+  color: var(--text-primary);
+}
+
+.ui-toast--error .ui-toast__icon {
+  color: var(--text-error);
+}
+
+.ui-toast__content {
+  flex: 1;
+}
+
+.ui-toast__content strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.ui-toast__content p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.ui-toast__dismiss {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radii-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ui-toast__dismiss:hover {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton {
+    animation: none;
+  }
+}

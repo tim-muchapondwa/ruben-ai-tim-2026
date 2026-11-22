@@ -1,0 +1,153 @@
+.orb-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+
+.orb-visual__halo,
+.orb-visual__body,
+.orb-visual__layer,
+.orb-visual__glint,
+.orb-visual__ripple {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.orb-visual__halo {
+  inset: -10%;
+  z-index: -1;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--orb-active) 34%, transparent),
+    transparent 68%
+  );
+  filter: blur(10px);
+}
+
+.orb-visual__body {
+  inset: 5%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--orb-active) 44%, transparent);
+  background:
+    radial-gradient(ellipse at 30% 23%, rgb(255 255 255 / 88%), transparent 14%),
+    radial-gradient(ellipse at 36% 30%, rgb(255 255 255 / 58%), transparent 31%),
+    radial-gradient(
+      ellipse at 70% 76%,
+      color-mix(in srgb, var(--orb-active) 32%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(ellipse at 50% 50%, #303030 0%, #111111 55%, #050505 100%);
+  box-shadow:
+    inset 0 1px 5px rgb(255 255 255 / 35%),
+    inset 0 -12px 30px rgb(0 0 0 / 70%),
+    0 0 32px color-mix(in srgb, var(--orb-active) 18%, transparent);
+}
+
+.orb-visual__layer {
+  inset: 12% -12%;
+  border: 1px solid rgb(255 255 255 / 28%);
+  background:
+    radial-gradient(ellipse at 45% 45%, rgb(255 255 255 / 20%), transparent 48%),
+    linear-gradient(120deg, transparent 30%, rgb(255 255 255 / 12%) 48%, transparent 66%);
+  filter: blur(1px);
+}
+
+.orb-visual__layer--two {
+  inset: 27% -20%;
+  border-color: rgb(255 255 255 / 18%);
+  background: linear-gradient(160deg, transparent 35%, rgb(255 255 255 / 16%) 50%, transparent 68%);
+}
+
+.orb-visual__glint {
+  top: 13%;
+  left: 22%;
+  width: 30%;
+  height: 16%;
+  transform: rotate(-32deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 58%), transparent);
+  filter: blur(5px);
+}
+
+.orb-visual__mute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32%;
+  height: 32%;
+  transform: translate(-50%, -50%);
+  color: #ef4444;
+  stroke-width: 1.8;
+}
+
+.orb-visual--muted,
+.orb-visual--error {
+  --orb-active: #ef4444;
+}
+
+.orb-visual:not(.orb-visual--muted):not(.orb-visual--error) {
+  --orb-active: #ffffff;
+}
+
+.orb-visual--listening .orb-visual__body {
+  box-shadow:
+    inset 0 1px 5px rgb(255 255 255 / 45%),
+    inset 0 -12px 30px rgb(0 0 0 / 70%),
+    0 0 42px rgb(255 255 255 / 24%);
+}
+
+.orb-visual--thinking .orb-visual__layer--two {
+  border-style: dashed;
+}
+
+.orb-visual--speaking .orb-visual__glint {
+  filter: blur(3px);
+}
+
+.orb-visual--muted .orb-visual__body,
+.orb-visual--error .orb-visual__body {
+  border-color: rgb(239 68 68 / 48%);
+  background:
+    radial-gradient(ellipse at 32% 26%, rgb(255 255 255 / 25%), transparent 20%),
+    radial-gradient(ellipse at 65% 72%, rgb(239 68 68 / 18%), transparent 48%),
+    linear-gradient(145deg, #282020, #100c0c 72%);
+  box-shadow:
+    inset 0 1px 5px rgb(255 255 255 / 18%),
+    inset 0 -12px 30px rgb(0 0 0 / 60%),
+    0 0 24px rgb(239 68 68 / 14%);
+}
+
+.orb-visual--muted .orb-visual__layer,
+.orb-visual--error .orb-visual__layer {
+  border-color: rgb(239 68 68 / 24%);
+}
+
+.orb-visual__ripple {
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 50%);
+  animation: orb-ripple 1.8s ease-out infinite;
+}
+
+.orb-visual__ripple--two {
+  animation-delay: 0.9s;
+}
+
+@keyframes orb-ripple {
+  from {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-visual__ripple {
+    animation: none;
+  }
+}

@@ -1,0 +1,168 @@
+.planner-calendar {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-card);
+  background: var(--surface);
+}
+
+.planner-week-grid-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
+}
+
+.planner-week-grid {
+  min-width: 920px;
+}
+
+.planner-week-grid__header,
+.planner-week-grid__body {
+  display: grid;
+  grid-template-columns: 3.5rem repeat(7, minmax(0, 1fr));
+}
+
+.planner-week-grid__header {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.planner-week-grid__gutter {
+  display: grid;
+  min-height: 3.4rem;
+  place-items: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+}
+
+.planner-week-grid__day {
+  display: grid;
+  min-height: 3.4rem;
+  justify-items: center;
+  align-content: center;
+  gap: 0.2rem;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.65rem;
+}
+
+.planner-week-grid__day time {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.planner-week-grid__day.is-today span,
+.planner-week-grid__day[aria-pressed='true'] span {
+  color: var(--text-primary);
+}
+
+.planner-week-grid__body {
+  position: relative;
+}
+
+.planner-week-grid__axis {
+  position: relative;
+  height: var(--planner-track-height);
+  background: var(--surface);
+}
+
+.planner-week-grid__hour {
+  position: absolute;
+  right: 0.4rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  transform: translateY(-50%);
+}
+
+.planner-week-grid__track {
+  position: relative;
+  height: var(--planner-track-height);
+  border-left: 1px solid var(--border);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(52px - 1px),
+    var(--border) 52px
+  );
+}
+
+.planner-week-grid__track.is-today {
+  background-color: color-mix(in srgb, var(--text-primary) 2%, var(--surface));
+}
+
+.planner-week-grid__event-position {
+  position: absolute;
+  z-index: 1;
+  right: 0.2rem;
+  left: 0.2rem;
+  min-height: 2rem;
+}
+
+.planner-week-grid__drop-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.planner-week-grid__track:has(.planner-event[draggable='true']:active) .planner-week-grid__drop-hint {
+  opacity: 1;
+}
+
+.planner-now-line {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.planner-now-line span {
+  position: absolute;
+  left: -0.2rem;
+  border-radius: var(--radii-pill);
+  padding: 0.12rem 0.3rem;
+  background: var(--text-primary);
+  color: var(--canvas);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+}
+
+.planner-now-line::after {
+  width: 100%;
+  height: 1px;
+  background: var(--text-primary);
+  content: "";
+}
+
+.planner-calendar__hint {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+.planner-calendar__empty {
+  padding-block: 0.75rem;
+}
+
+.planner-day-strip {
+  display: none;
+}

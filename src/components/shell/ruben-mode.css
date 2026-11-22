@@ -1,0 +1,127 @@
+.shell-content--ruben-mode {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  width: 100%;
+  min-height: 100svh;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  background: #050505;
+}
+
+.ruben-mode {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100svh;
+  place-items: center;
+  overflow: auto;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 2rem)
+    calc(env(safe-area-inset-right, 0px) + 1.25rem)
+    calc(env(safe-area-inset-bottom, 0px) + 2rem)
+    calc(env(safe-area-inset-left, 0px) + 1.25rem);
+  background:
+    radial-gradient(ellipse at 50% 43%, rgb(255 255 255 / 5%), transparent 34%),
+    #050505;
+  color: #f5f5f5;
+}
+
+.ruben-mode__center {
+  display: grid;
+  width: min(100%, 34rem);
+  justify-items: center;
+  align-content: center;
+  gap: 1.2rem;
+  padding-bottom: 1.5rem;
+}
+
+.ruben-mode__center .orb-wrap {
+  gap: 0;
+  padding: 0;
+}
+
+.ruben-mode__transcript {
+  display: grid;
+  min-height: 4.25rem;
+  align-items: start;
+  width: min(100%, 28rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
+  text-align: center;
+}
+
+.ruben-mode__transcript p {
+  margin: 0;
+  color: rgb(255 255 255 / 82%);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.6;
+}
+
+.ruben-mode__status {
+  color: rgb(255 255 255 / 45%);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ruben-mode__controls {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: translateX(-50%);
+}
+
+.ruben-mode__control {
+  min-width: 7rem;
+  border-color: rgb(255 255 255 / 15%);
+  border-radius: var(--radii-pill);
+  background: rgb(255 255 255 / 5%);
+  color: rgb(255 255 255 / 78%);
+}
+
+.ruben-mode__control:hover:not(:disabled) {
+  border-color: rgb(255 255 255 / 35%);
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+.ruben-mode__control[aria-pressed='true'] {
+  border-color: rgb(239 68 68 / 40%);
+  color: #ef4444;
+}
+
+@media (max-height: 600px) {
+  .ruben-mode {
+    padding-block: 1rem 5rem;
+  }
+
+  .ruben-mode__center {
+    gap: 0.5rem;
+    transform: scale(0.78);
+  }
+
+  .ruben-mode__center .orb-button {
+    --orb-size: min(240px, 42svh) !important;
+  }
+
+  .ruben-mode__controls {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruben-mode__transcript p {
+    transition: none;
+  }
+}
