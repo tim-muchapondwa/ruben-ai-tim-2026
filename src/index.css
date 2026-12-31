@@ -11,6 +11,7 @@
 @import "./components/orb/orb.css";
 @import "./components/orb/orb-visual.css";
 @import "./components/orb/orb-dev.css";
+@import "./components/shell/offline.css";
 @import "./components/home/home.css";
 @import "./components/home/home-timeline.css";
 @import "./components/home/home-routines.css";

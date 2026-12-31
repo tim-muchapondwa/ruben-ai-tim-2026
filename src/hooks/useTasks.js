@@ -7,20 +7,29 @@ import {
   subscribeToExams,
   subscribeToTasks,
 } from '@/services/tasks'
+import { readOfflineCollection, writeOfflineCollection } from '@/services/offlineData'
 
 function messageOf(error) {
   return error instanceof Error ? error.message : 'An unexpected task data error occurred.'
 }
 
 function createInitialState(userId) {
+  const cachedTasks = userId ? readOfflineCollection(userId, 'tasks') : undefined
+  const cachedExams = userId ? readOfflineCollection(userId, 'examTimetable') : undefined
+  const online = typeof navigator === 'undefined' || navigator.onLine
+
   return {
     userId,
-    tasks: [],
-    exams: [],
-    tasksLoading: Boolean(userId),
-    examsLoading: Boolean(userId),
-    tasksError: '',
-    examsError: '',
+    tasks: cachedTasks ?? [],
+    exams: cachedExams ?? [],
+    tasksLoading: Boolean(userId && cachedTasks === undefined && online),
+    examsLoading: Boolean(userId && cachedExams === undefined && online),
+    tasksError: userId && cachedTasks === undefined && !online
+      ? 'No saved tasks are available on this device.'
+      : '',
+    examsError: userId && cachedExams === undefined && !online
+      ? 'No saved exams are available on this device.'
+      : '',
     actionError: '',
   }
 }
@@ -35,6 +44,7 @@ export function useTasks() {
 
   useEffect(() => {
     if (!userId) return undefined
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return undefined
 
     const updateIfCurrentUser = (update) => {
       setData((current) => current.userId === userId ? { ...current, ...update } : current)
@@ -42,12 +52,18 @@ export function useTasks() {
 
     const unsubscribeTasks = subscribeToTasks(
       userId,
-      (tasks) => updateIfCurrentUser({ tasks, tasksLoading: false, tasksError: '' }),
+      (tasks) => {
+        writeOfflineCollection(userId, 'tasks', tasks)
+        updateIfCurrentUser({ tasks, tasksLoading: false, tasksError: '' })
+      },
       (error) => updateIfCurrentUser({ tasksLoading: false, tasksError: messageOf(error) }),
     )
     const unsubscribeExams = subscribeToExams(
       userId,
-      (exams) => updateIfCurrentUser({ exams, examsLoading: false, examsError: '' }),
+      (exams) => {
+        writeOfflineCollection(userId, 'examTimetable', exams)
+        updateIfCurrentUser({ exams, examsLoading: false, examsError: '' })
+      },
       (error) => updateIfCurrentUser({ examsLoading: false, examsError: messageOf(error) }),
     )
 

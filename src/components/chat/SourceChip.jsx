@@ -8,11 +8,13 @@ const sourceIcons = {
 }
 
 export default function SourceChip({ source }) {
-  const Icon = sourceIcons[source.label] ?? LinkIcon
+  const label = source.label ?? source.title ?? 'Source'
+  const href = source.href ?? source.url
+  const Icon = sourceIcons[label] ?? LinkIcon
   const content = (
     <>
       <Icon size={13} aria-hidden="true" />
-      <span>{source.label}</span>
+      <span>{label}</span>
       <ArrowUpRight size={11} aria-hidden="true" />
     </>
   )
@@ -21,5 +23,5 @@ export default function SourceChip({ source }) {
     return <Link className="chat-source" to={source.to}>{content}</Link>
   }
 
-  return <a className="chat-source" href={source.href} target="_blank" rel="noreferrer">{content}</a>
+  return <a className="chat-source" href={href} target="_blank" rel="noreferrer">{content}</a>
 }

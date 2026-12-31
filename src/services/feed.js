@@ -1,3 +1,5 @@
-export async function getFeed() {
-  throw new Error('Feed service is not implemented.')
+import { requestLiveData } from './liveData'
+
+export function getFeed() {
+  return requestLiveData('feed')
 }

@@ -12,6 +12,10 @@ dist/
 dist-ssr
 .env
 *.local
+functions/.env.*
+.firebase/
+functions/.env.local
+functions/.secret.local
 
 # Editor directories and files
 .vscode/*

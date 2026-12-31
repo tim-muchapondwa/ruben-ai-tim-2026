@@ -76,10 +76,15 @@
   touch-action: none;
 }
 
-.chat-composer__mic:hover,
+.chat-composer__mic:hover:not(:disabled),
 .chat-composer__mic.is-listening {
   background: var(--surface-raised);
   color: var(--text-primary);
+}
+
+.chat-composer__mic:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .chat-composer__send {

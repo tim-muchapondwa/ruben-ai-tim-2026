@@ -17,11 +17,15 @@ export default function FeedCard({ item }) {
         <span>{item.type}</span>
         {item.live && <span className="feed-card__live-label">LIVE NOW</span>}
       </div>
-      {item.live
+      {item.type === 'sports'
         ? <MatchTile item={item} />
         : (
           <>
-            <h2>{item.title}</h2>
+            <h2>
+              {item.url
+                ? <a className="feed-card__link" href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
+                : item.title}
+            </h2>
             <p className="feed-card__detail">{item.detail}</p>
           </>
         )}

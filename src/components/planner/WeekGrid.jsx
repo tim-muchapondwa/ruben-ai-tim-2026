@@ -168,14 +168,16 @@ export default function WeekGrid({
                               <time className="planner-event__time" dateTime={`${item.date}T${item.time}`}>
                                 {item.time}
                               </time>
-                              <button
-                                className="planner-event__delete"
-                                type="button"
-                                aria-label={`Delete calendar event: ${item.title}`}
-                                onClick={() => onDeleteEvent(item)}
-                              >
-                                <span aria-hidden="true">×</span>
-                              </button>
+                              {item.provider !== 'google' && (
+                                <button
+                                  className="planner-event__delete"
+                                  type="button"
+                                  aria-label={`Delete calendar event: ${item.title}`}
+                                  onClick={() => onDeleteEvent(item)}
+                                >
+                                  <span aria-hidden="true">×</span>
+                                </button>
+                              )}
                             </article>}
                     </div>
                   ))}

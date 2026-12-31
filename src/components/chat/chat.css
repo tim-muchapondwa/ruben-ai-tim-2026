@@ -131,6 +131,62 @@
   font-size: 0.75rem;
 }
 
+.chat-calendar-confirmation {
+  display: grid;
+  width: min(100%, 30rem);
+  gap: 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radii-card);
+  padding: 0.85rem;
+  background: var(--surface);
+}
+
+.chat-calendar-confirmation__header,
+.chat-calendar-confirmation__actions,
+.chat-calendar-confirmation a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-calendar-confirmation__header {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+.chat-calendar-confirmation h3,
+.chat-calendar-confirmation p {
+  margin: 0;
+}
+
+.chat-calendar-confirmation h3 {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.chat-calendar-confirmation p,
+.chat-calendar-confirmation a {
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}
+
+.chat-calendar-confirmation__actions {
+  margin-top: 0.35rem;
+}
+
+.chat-calendar-confirmation__error {
+  color: var(--text-error) !important;
+}
+
+.chat-calendar-confirmation a {
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 @media (max-width: 600px) {
   .chat-conversation {
     gap: 1rem;

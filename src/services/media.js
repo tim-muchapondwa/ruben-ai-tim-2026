@@ -1,3 +1,5 @@
-export async function getMedia() {
-  throw new Error('Media service is not implemented.')
+import { requestLiveData } from './liveData'
+
+export function getMedia() {
+  return requestLiveData('media')
 }

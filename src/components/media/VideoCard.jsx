@@ -1,21 +1,25 @@
-import { Check, Play } from 'lucide-react'
-import Button from '@/components/ui/Button'
+import { Play } from 'lucide-react'
 
-export default function VideoCard({ video, saved, onSave }) {
+export default function VideoCard({ video }) {
   return (
     <article className="media-video-card">
-      <div className={`media-video-card__art media-video-card__art--${video.id}`} aria-hidden="true">
+      <div className="media-video-card__art">
+        {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" />}
         <span>{video.category}</span>
-        <span className="media-video-card__play"><Play size={16} fill="currentColor" /></span>
-        <time>{video.duration}</time>
+        <a
+          className="media-video-card__play"
+          href={video.url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Watch ${video.title} on YouTube`}
+        >
+          <Play size={16} fill="currentColor" aria-hidden="true" />
+        </a>
+        <time>{video.duration || 'VIDEO'}</time>
       </div>
       <div className="media-video-card__body">
         <p>{video.channel}</p>
         <h3>{video.title}</h3>
-        <Button variant="ghost" onClick={onSave} aria-pressed={saved}>
-          {saved ? <Check size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-          {saved ? 'Saved for later' : 'Save for later'}
-        </Button>
       </div>
     </article>
   )

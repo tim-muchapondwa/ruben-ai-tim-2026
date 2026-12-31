@@ -1,3 +1,10 @@
-export async function readCalendar() {
-  throw new Error('Calendar tool is not implemented.')
+import { readGoogleCalendarEvents } from '../../integrations/google.js'
+
+export async function readCalendar(db, userId, _args, credentials) {
+  return readGoogleCalendarEvents(
+    db,
+    userId,
+    credentials.clientId,
+    credentials.clientSecret,
+  )
 }

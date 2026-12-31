@@ -1,13 +1,12 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
+import { defaultRoutineSettings } from '@/lib/routineSettings'
 
 export const useSettingsStore = create(
   persist(
     (set) => ({
       theme: 'dark',
-      morningBriefing: true,
-      eveningReview: true,
-      notifications: false,
+      ...defaultRoutineSettings,
       responseStyle: 'calm',
       startPage: 'home',
       toggleTheme: () =>
@@ -17,11 +16,24 @@ export const useSettingsStore = create(
     {
       name: 'ruben-settings',
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ theme, morningBriefing, eveningReview, notifications, responseStyle, startPage }) => ({
+      partialize: ({
         theme,
         morningBriefing,
         eveningReview,
         notifications,
+        morningTime,
+        eveningTime,
+        timeZone,
+        responseStyle,
+        startPage,
+      }) => ({
+        theme,
+        morningBriefing,
+        eveningReview,
+        notifications,
+        morningTime,
+        eveningTime,
+        timeZone,
         responseStyle,
         startPage,
       }),

@@ -3,28 +3,25 @@ import { orbStates } from '@/components/orb/orbStates'
 
 export const useOrbStore = create((set, get) => ({
   state: 'idle',
-  previousState: 'idle',
   toolName: '',
+  audioLevel: 0,
   setState: (state) => {
     if (!Object.hasOwn(orbStates, state)) {
       throw new RangeError(`Unknown orb state: ${state}.`)
     }
 
-    set(({ state: currentState }) => ({
-      state,
-      previousState: state === 'muted' ? currentState : state,
-      toolName: '',
-    }))
+    set({ state, toolName: '', audioLevel: 0 })
   },
   toggleMuted: () => {
-    const { state, previousState } = get()
+    const { state } = get()
     if (state === 'muted') {
-      set({ state: previousState === 'muted' ? 'idle' : previousState })
+      set({ state: 'idle', toolName: '', audioLevel: 0 })
       return
     }
 
-    set({ state: 'muted', previousState: state, toolName: '' })
+    set({ state: 'muted', toolName: '', audioLevel: 0 })
   },
   setToolName: (toolName) => set({ toolName: toolName?.trim() ?? '' }),
-  reset: () => set({ state: 'idle', previousState: 'idle', toolName: '' }),
+  setAudioLevel: (audioLevel) => set({ audioLevel: Math.max(0, Math.min(1, audioLevel)) }),
+  reset: () => set({ state: 'idle', toolName: '', audioLevel: 0 }),
 }))

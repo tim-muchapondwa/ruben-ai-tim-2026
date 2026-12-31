@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, LogOut, SlidersHorizontal, UserRound } from 'lucide-react'
 import SectionPage from '@/components/shell/SectionPage'
+import RoutineSettings from '@/components/settings/RoutineSettings'
 import Toggle from '@/components/ui/Toggle'
 import { useSettingsStore } from '@/store/settingsStore'
 import { useAuth } from '@/hooks/useAuth'
@@ -63,18 +64,7 @@ export default function Settings() {
             </select>
           </SettingRow>
         </section>
-        <section className="settings-group" aria-labelledby="settings-routine">
-          <h2 id="settings-routine">Daily rhythm</h2>
-          <SettingRow title="Morning briefing" description="A gentle summary to start your day.">
-            <Toggle checked={settings.morningBriefing} label="" aria-label="Morning briefing" onChange={(value) => save('morningBriefing', value)} />
-          </SettingRow>
-          <SettingRow title="Evening review" description="A short look back before you wind down.">
-            <Toggle checked={settings.eveningReview} label="" aria-label="Evening review" onChange={(value) => save('eveningReview', value)} />
-          </SettingRow>
-          <SettingRow title="Notifications" description="Only send the reminders you choose.">
-            <Toggle checked={settings.notifications} label="" aria-label="Notifications" onChange={(value) => save('notifications', value)} />
-          </SettingRow>
-        </section>
+        <RoutineSettings />
         <section className="settings-group" aria-labelledby="settings-ruben">
           <h2 id="settings-ruben">Ruben</h2>
           <SettingRow title="Response style" description="Choose how Ruben sounds in conversation.">

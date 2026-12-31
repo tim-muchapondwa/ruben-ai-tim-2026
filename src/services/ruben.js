@@ -1,109 +1,97 @@
-const pause = (duration, signal) => new Promise((resolve, reject) => {
+import { getFirebaseAuth } from './firebase'
+
+function functionUrl(projectId) {
+  const configuredUrl = import.meta.env.VITE_RUBEN_FUNCTION_URL?.trim()
+  return configuredUrl || `https://us-central1-${projectId}.cloudfunctions.net/ruben`
+}
+
+function parseEvent(block) {
+  const data = block
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith('data:'))
+    .map((line) => line.slice(5).trim())
+    .join('\n')
+  if (!data) return null
+
+  try {
+    return JSON.parse(data)
+  } catch {
+    throw new Error('Ruben sent an unreadable streaming response.')
+  }
+}
+
+export async function* streamMessage(prompt, { signal, conversationId } = {}) {
   if (signal?.aborted) {
-    reject(signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
-    return
+    throw signal.reason ?? new DOMException('The operation was aborted.', 'AbortError')
   }
 
-  const onAbort = () => {
-    window.clearTimeout(timer)
-    reject(signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
-  }
-  const timer = window.setTimeout(() => {
-    signal?.removeEventListener('abort', onAbort)
-    resolve()
-  }, duration)
-  signal?.addEventListener('abort', onAbort, { once: true })
-})
+  const auth = await getFirebaseAuth()
+  const user = auth.currentUser
+  if (!user) throw new Error('Sign in before messaging Ruben.')
+  if (!conversationId) throw new Error('A conversation ID is required.')
 
-const initialMessages = [
-  {
-    id: 'welcome',
-    role: 'assistant',
-    content: 'Hey, I’m here. I checked your calendar so we can make a little room for what matters today.',
-    traces: [
-      {
-        id: 'welcome-calendar',
-        title: 'CHECKING CALENDAR',
-        result: '3 events',
-        details: ['Morning review · 9:00 AM', 'Focus block · 10:30 AM', 'Study session · 3:00 PM'],
-      },
-    ],
-    sources: [
-      { id: 'welcome-calendar-source', label: 'Calendar', to: '/planner' },
-      { id: 'welcome-day-source', label: 'Today’s plan', to: '/' },
-    ],
-  },
-]
+  const token = await user.getIdToken()
+  const response = await fetch(functionUrl(auth.app.options.projectId), {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream',
+    },
+    body: JSON.stringify({
+      prompt,
+      conversationId,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    }),
+    signal,
+  })
 
-export function getInitialMessages() {
-  return initialMessages.map((message) => ({
-    ...message,
-    traces: message.traces?.map((trace) => ({ ...trace, details: [...trace.details] })),
-    sources: message.sources?.map((source) => ({ ...source })),
-  }))
-}
-
-function getMockReply(prompt) {
-  const normalized = prompt.toLowerCase()
-
-  if (/calendar|schedule|today|plan|event/.test(normalized)) {
-    return {
-      trace: {
-        title: 'CHECKING CALENDAR',
-        result: '3 events',
-        details: ['Morning review · 9:00 AM', 'Focus block · 10:30 AM', 'Study session · 3:00 PM'],
-      },
-      content: 'You have three things on the calendar today. Your focus block is at 10:30, with a study session later at 3. Want help making space around either one?',
-      sources: [{ label: 'Today’s plan', to: '/planner' }],
+  if (!response.ok) {
+    const contentType = response.headers.get('content-type') ?? ''
+    if (contentType.includes('application/json')) {
+      const payload = await response.json()
+      throw new Error(payload.error || `Ruben request failed with status ${response.status}.`)
     }
+    const errorText = await response.text()
+    throw new Error(errorText || `Ruben request failed with status ${response.status}.`)
   }
+  if (!response.body) throw new Error('Ruben returned no streaming response.')
 
-  if (/focus|study|work|start/.test(normalized)) {
-    return {
-      trace: {
-        title: 'CHECKING YOUR ROUTINES',
-        result: '2 focus blocks',
-        details: ['Focus block · 10:30 AM', 'Study session · 3:00 PM'],
-      },
-      content: 'A good place to start is your 10:30 focus block. Pick one small outcome for it, then give yourself a short reset before the next thing.',
-      sources: [{ label: 'Routines', to: '/' }],
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+
+  while (true) {
+    const { done, value } = await reader.read()
+    buffer += decoder.decode(value ?? new Uint8Array(), { stream: !done })
+    const blocks = buffer.split(/\r?\n\r?\n/)
+    buffer = blocks.pop() ?? ''
+
+    for (const block of blocks) {
+      const event = parseEvent(block)
+      if (!event) continue
+      if (event.type === 'error') throw new Error(event.message)
+      if (
+        event.type === 'text' ||
+        event.type === 'trace' ||
+        event.type === 'confirmation' ||
+        event.type === 'sources'
+      ) {
+        yield event
+      }
     }
+
+    if (done) break
   }
 
-  return {
-    content: 'I’m here to help you think it through. Tell me a little more about what would feel useful right now.',
-    sources: [],
+  if (buffer.trim()) {
+    const event = parseEvent(buffer)
+    if (event?.type === 'error') throw new Error(event.message)
+    if (
+      event?.type === 'text' ||
+      event?.type === 'trace' ||
+      event?.type === 'confirmation' ||
+      event?.type === 'sources'
+    ) yield event
   }
-}
-
-export async function* streamMessage(prompt, { signal } = {}) {
-  const reply = getMockReply(prompt)
-  await pause(300, signal)
-
-  if (reply.trace) {
-    yield { type: 'trace', trace: { id: crypto.randomUUID(), ...reply.trace } }
-    await pause(420, signal)
-  }
-
-  if (reply.sources.length) {
-    yield { type: 'sources', sources: reply.sources }
-  }
-
-  const words = reply.content.split(/(\s+)/).filter(Boolean)
-  for (const word of words) {
-    await pause(32, signal)
-    yield { type: 'text', text: word }
-  }
-}
-
-export async function sendMessage(prompt, options) {
-  const response = { content: '', traces: [], sources: [] }
-
-  for await (const event of streamMessage(prompt, options)) {
-    if (event.type === 'trace') response.traces.push(event.trace)
-    if (event.type === 'sources') response.sources = event.sources
-    if (event.type === 'text') response.content += event.text
-  }
-
-  return response
 }

@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useOrbStore } from '@/store/orbStore'
-import OrbVisual from './OrbVisual'
 import StatusPill from './StatusPill'
 import { orbStates } from './orbStates'
+import { useOrbEnhancement } from '@/hooks/useOrbEnhancement'
+
+const OrbRibbon = lazy(() => import('./OrbRibbon'))
+const OrbVisual = lazy(() => import('./OrbVisual'))
 
 export default function Orb({
   size = 160,
@@ -13,16 +16,21 @@ export default function Orb({
   doubleTapToMode = true,
 }) {
   const [orbSize, setOrbSize] = useState(size)
+  const [ribbonUnavailable, setRibbonUnavailable] = useState(false)
   const tapTimerRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
   const state = useOrbStore((store) => store.state)
+  const audioLevel = useOrbStore((store) => store.audioLevel)
   const toolName = useOrbStore((store) => store.toolName)
   const toggleMuted = useOrbStore((store) => store.toggleMuted)
   const setState = useOrbStore((store) => store.setState)
   const setToolName = useOrbStore((store) => store.setToolName)
+  const canUseRibbon = useOrbEnhancement()
   const isMuted = state === 'muted'
   const stateDescription = orbStates[state]?.description ?? orbStates.idle.description
+  const useRibbon = canUseRibbon && !ribbonUnavailable
+  const markRibbonUnavailable = useCallback(() => setRibbonUnavailable(true), [])
 
   if (![56, 160, 240].includes(orbSize)) {
     throw new RangeError(`Orb size must be 56, 160, or 240; received ${orbSize}.`)
@@ -30,9 +38,16 @@ export default function Orb({
 
   useEffect(() => () => window.clearTimeout(tapTimerRef.current), [])
 
-  function handleOrbClick() {
+  function handleOrbClick(event) {
     if (!doubleTapToMode) {
       toggleMuted()
+      return
+    }
+
+    if (event.detail === 0) {
+      window.clearTimeout(tapTimerRef.current)
+      tapTimerRef.current = null
+      navigate('/ruben-mode')
       return
     }
 
@@ -55,16 +70,38 @@ export default function Orb({
         <button
           className={`orb-button orb-button--${state}`}
           type="button"
-          aria-label={`${isMuted ? 'Unmute' : 'Mute'} Ruben. ${stateDescription}. Double-tap to open Ruben Mode.`}
+          aria-label={`${isMuted ? 'Unmute' : 'Mute'} Ruben. ${stateDescription}. Double-click or activate by keyboard to open Ruben Mode.`}
           aria-pressed={isMuted}
           onClick={handleOrbClick}
           style={{ '--orb-size': `${orbSize}px` }}
         >
-          <OrbVisual size={orbSize} state={state} />
+          <Suspense fallback={<span className={`orb-loading orb-loading--${state}`} aria-hidden="true" />}>
+            {useRibbon ? (
+              <OrbRibbon
+                size={orbSize}
+                state={state}
+                audioLevel={audioLevel}
+                onUnavailable={markRibbonUnavailable}
+              />
+            ) : (
+              <OrbVisual size={orbSize} state={state} audioLevel={audioLevel} />
+            )}
+          </Suspense>
         </button>
       ) : (
         <div className={`orb-button orb-button--${state}`} aria-hidden="true" style={{ '--orb-size': `${orbSize}px` }}>
-          <OrbVisual size={orbSize} state={state} />
+          <Suspense fallback={<span className={`orb-loading orb-loading--${state}`} aria-hidden="true" />}>
+            {useRibbon ? (
+              <OrbRibbon
+                size={orbSize}
+                state={state}
+                audioLevel={audioLevel}
+                onUnavailable={markRibbonUnavailable}
+              />
+            ) : (
+              <OrbVisual size={orbSize} state={state} audioLevel={audioLevel} />
+            )}
+          </Suspense>
         </div>
       )}
       <StatusPill

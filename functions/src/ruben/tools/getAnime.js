@@ -1,3 +1,6 @@
-export async function getAnime() {
-  throw new Error('Anime tool is not implemented.')
+import { getAniListData } from '../../integrations/anilist.js'
+
+export async function getAnime(db) {
+  const releases = await getAniListData(db)
+  return { releases }
 }

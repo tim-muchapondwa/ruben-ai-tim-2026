@@ -14,6 +14,31 @@
   font-size: 0.75rem;
 }
 
+.integrations-page__error,
+.integrations-page__notice {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.integrations-page__error {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  color: var(--text-error);
+}
+
+.integrations-page__error p {
+  margin: 0;
+}
+
+.integrations-page__error .ui-button {
+  color: var(--text-primary);
+}
+
+.integrations-page__notice {
+  color: var(--text-secondary);
+}
+
 .integration-card {
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr) auto;
@@ -63,6 +88,11 @@
   color: var(--text-secondary);
   font-size: 0.76rem;
   line-height: 1.5;
+}
+
+.integration-card__body > .integration-card__hint {
+  color: var(--text-muted);
+  font-size: 0.68rem;
 }
 
 .integration-card > .ui-button {
@@ -144,7 +174,8 @@
   line-height: 1.4;
 }
 
-.settings-row select {
+.settings-row select,
+.settings-row input {
   max-width: 12rem;
   border: 1px solid var(--border);
   border-radius: var(--radii-control);
@@ -152,6 +183,12 @@
   background: var(--surface-raised);
   color: var(--text-primary);
   font: inherit;
+  font-size: 0.75rem;
+}
+
+.settings-preference-error {
+  margin: 0.75rem 0;
+  color: var(--text-error);
   font-size: 0.75rem;
 }
 

@@ -1,4 +1,5 @@
 import { getFirebaseServices } from './firebase'
+import { defaultRoutineSettings } from '@/lib/routineSettings'
 
 export async function signInWithGoogle() {
   const [{ signInWithPopup }, { doc, runTransaction, serverTimestamp }, services] = await Promise.all([
@@ -20,6 +21,7 @@ export async function signInWithGoogle() {
       photoURL: user.photoURL,
       updatedAt: serverTimestamp(),
       ...(!userSnapshot.exists() && { createdAt: serverTimestamp() }),
+      ...(!userSnapshot.get('routineSettings') && { routineSettings: defaultRoutineSettings }),
     }, { merge: true })
   })
 

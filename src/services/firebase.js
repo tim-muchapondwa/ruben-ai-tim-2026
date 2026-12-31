@@ -6,6 +6,7 @@ const requiredConfig = {
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
+const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
 
 export function isFirebaseConfigured() {
   return Object.values(requiredConfig).every((value) => typeof value === 'string' && value.trim())
@@ -32,33 +33,74 @@ export function getFirebaseApp() {
   return getApps().length ? getApp() : initializeApp(config)
 }
 
-let firebaseServicesPromise
+let firebaseAuthPromise
+let firestoreDbPromise
+let firebaseFunctionsPromise
 
 export async function getFirebaseServices() {
-  if (!firebaseServicesPromise) {
-    const app = getFirebaseApp()
-    firebaseServicesPromise = Promise.all([
-      import('firebase/auth'),
-      import('firebase/firestore'),
-    ])
-      .then(([{ getAuth, GoogleAuthProvider }, { getFirestore }]) => ({
-        app,
-        auth: getAuth(app),
-        googleProvider: new GoogleAuthProvider(),
-        db: getFirestore(app),
-      }))
-      .catch((error) => {
-        firebaseServicesPromise = undefined
-        throw error
-      })
+  const app = getFirebaseApp()
+  const [{ GoogleAuthProvider }, auth, db] = await Promise.all([
+    import('firebase/auth'),
+    getFirebaseAuth(),
+    getFirestoreDb(),
+  ])
+  return {
+    app,
+    auth,
+    googleProvider: new GoogleAuthProvider(),
+    db,
   }
-  return firebaseServicesPromise
 }
 
 export async function getFirebaseAuth() {
-  return (await getFirebaseServices()).auth
+  const app = getFirebaseApp()
+  if (!firebaseAuthPromise) {
+    firebaseAuthPromise = import('firebase/auth')
+      .then(({ connectAuthEmulator, getAuth }) => {
+        const auth = getAuth(app)
+        if (useEmulators) {
+          connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+        }
+        return auth
+      })
+      .catch((error) => {
+        firebaseAuthPromise = undefined
+        throw error
+      })
+  }
+  return firebaseAuthPromise
 }
 
 export async function getFirestoreDb() {
-  return (await getFirebaseServices()).db
+  const app = getFirebaseApp()
+  if (!firestoreDbPromise) {
+    firestoreDbPromise = import('firebase/firestore')
+      .then(({ connectFirestoreEmulator, getFirestore }) => {
+        const db = getFirestore(app)
+        if (useEmulators) connectFirestoreEmulator(db, '127.0.0.1', 8080)
+        return db
+      })
+      .catch((error) => {
+        firestoreDbPromise = undefined
+        throw error
+      })
+  }
+  return firestoreDbPromise
+}
+
+export async function getFirebaseFunctions() {
+  const app = getFirebaseApp()
+  if (!firebaseFunctionsPromise) {
+    firebaseFunctionsPromise = import('firebase/functions')
+      .then(({ connectFunctionsEmulator, getFunctions }) => {
+        const functions = getFunctions(app, 'us-central1')
+        if (useEmulators) connectFunctionsEmulator(functions, '127.0.0.1', 5001)
+        return functions
+      })
+      .catch((error) => {
+        firebaseFunctionsPromise = undefined
+        throw error
+      })
+  }
+  return firebaseFunctionsPromise
 }

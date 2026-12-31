@@ -34,12 +34,17 @@ const stateMotion = {
   },
 }
 
-export default function OrbVisual({ state, size }) {
+export default function OrbVisual({ state, size, audioLevel = 0 }) {
   const reduceMotion = useReducedMotion()
   const animation = stateMotion[state] ?? stateMotion.idle
+  const audioResponsive = state === 'listening' && audioLevel > 0.01 && !reduceMotion
   const transition = reduceMotion
     ? { duration: 0 }
     : animation.transition
+  const coreAnimation = audioResponsive
+    ? { scale: 1 + audioLevel * 0.16, opacity: 0.8 + audioLevel * 0.2 }
+    : animation.core
+  const coreTransition = audioResponsive ? { duration: 0.08, ease: 'linear' } : transition
 
   return (
     <span
@@ -63,8 +68,8 @@ export default function OrbVisual({ state, size }) {
       )}
       <motion.span
         className="orb-visual__body"
-        animate={reduceMotion ? { scale: 1 } : animation.core}
-        transition={transition}
+        animate={reduceMotion ? { scale: 1 } : coreAnimation}
+        transition={coreTransition}
       >
         <motion.span
           className="orb-visual__layer orb-visual__layer--one"

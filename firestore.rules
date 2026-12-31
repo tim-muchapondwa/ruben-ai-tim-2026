@@ -23,6 +23,11 @@ service cloud.firestore {
       return data.get('userId', userId) == userId;
     }
 
+    function isProviderCache(collectionName, data) {
+      return collectionName == 'feedItems'
+        && data.get('kind', '') == 'provider-cache';
+    }
+
     function isUserOwnedCollection(collectionName) {
       return collectionName in [
         'tasks',
@@ -44,12 +49,31 @@ service cloud.firestore {
     }
 
     match /{collectionName}/{documentId} {
-      allow read, delete: if isUserOwnedCollection(collectionName) && ownsExistingDocument();
-      allow create: if isUserOwnedCollection(collectionName) && ownsIncomingDocument();
-      allow update: if isUserOwnedCollection(collectionName) && preservesDocumentOwner();
+      allow read, delete: if isUserOwnedCollection(collectionName)
+        && ownsExistingDocument()
+        && !isProviderCache(collectionName, resource.data);
+      allow create: if isUserOwnedCollection(collectionName)
+        && ownsIncomingDocument()
+        && !isProviderCache(collectionName, request.resource.data);
+      allow update: if isUserOwnedCollection(collectionName)
+        && preservesDocumentOwner()
+        && !isProviderCache(collectionName, resource.data)
+        && !isProviderCache(collectionName, request.resource.data);
     }
 
     match /integrations/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /notifications/{documentId} {
+      allow read: if ownsExistingDocument();
+      allow update: if ownsExistingDocument()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+        && request.resource.data.readAt == request.time;
+      allow create, delete: if false;
+    }
+
+    match /notificationTokens/{userId}/{document=**} {
       allow read, write: if false;
     }
 
